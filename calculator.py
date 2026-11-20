@@ -1,5 +1,4 @@
 print(1)
 print(2)
 print(3)
-print("feature 4")
-print("feature 5")
+print(6)
