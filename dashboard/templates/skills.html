@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart_card, page_picker %}
+
+{% block title %}{{ skill }}{% endblock %}
+{% block heading %}Skill: {{ skill }}{% endblock %}
+{% block intro %}How demand for one skill changes over time, and which jobs and places ask for it.{% endblock %}
+
+{% block page_picker %}
+  {{ page_picker("skill", "Skill", skill_list, skill) }}
+{% endblock %}
+
+{% block content %}
+  <div class="grid">
+    {{ chart_card("trend", "Demand over time", "% of each week's postings that mention " ~ skill ~ ". The mix of jobs differs between weeks, so pick an occupation group for a fairer comparison.", wide=true) }}
+    {{ chart_card("occupations", "Occupations asking for it", "Number of postings that mention " ~ skill) }}
+    {{ chart_card("states", "States asking for it", "Number of postings that mention " ~ skill) }}
+    {{ chart_card("related", "Often asked for together", "% of " ~ skill ~ " postings that also mention each skill", wide=true) }}
+  </div>
+{% endblock %}

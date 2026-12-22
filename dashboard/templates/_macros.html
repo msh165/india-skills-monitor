@@ -1,0 +1,27 @@
+{# A card with a title, a one-line explanation and a chart inside. #}
+{% macro chart_card(chart_id, title, note='', wide=false) %}
+  <section class="card {{ 'wide' if wide }}">
+    <h2>{{ title }}</h2>
+    {% if note %}<p class="note">{{ note }}</p>{% endif %}
+    <div class="chart" id="chart-{{ chart_id }}"></div>
+  </section>
+{% endmacro %}
+
+{# A big number with a label underneath. #}
+{% macro stat_tile(label, value) %}
+  <div class="tile">
+    <div class="tile-value">{{ value }}</div>
+    <div class="tile-label">{{ label }}</div>
+  </div>
+{% endmacro %}
+
+{# The drop-down that picks which skill / occupation / state a page is about. #}
+{% macro page_picker(name, label, choices, selected) %}
+  <label class="picker">{{ label }}
+    <select name="{{ name }}" onchange="this.form.submit()">
+      {% for value in choices %}
+        <option value="{{ value }}" {{ 'selected' if value == selected }}>{{ value }}</option>
+      {% endfor %}
+    </select>
+  </label>
+{% endmacro %}

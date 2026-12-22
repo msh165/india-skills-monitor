@@ -1,0 +1,8 @@
+# Render (https://render.com) blueprint: New > Blueprint, pick this repo.
+services:
+  - type: web
+    name: india-skills-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r dashboard/requirements.txt
+    startCommand: gunicorn --chdir dashboard app:app --bind 0.0.0.0:$PORT

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Open data{% endblock %}
+{% block heading %}Open data{% endblock %}
+{% block intro %}
+  The full dataset behind this dashboard is free to download. The current filters apply to the download.
+{% endblock %}
+
+{% block content %}
+  <div class="downloads">
+    <a class="button" href="{{ url_for('download', table='jobs') }}?{{ query_string }}">
+      Download jobs.csv <span>{{ "{:,}".format(postings) }} rows</span>
+    </a>
+    <a class="button" href="{{ url_for('download', table='job_skills') }}?{{ query_string }}">
+      Download job_skills.csv <span>{{ "{:,}".format(skill_rows) }} rows</span>
+    </a>
+  </div>
+
+  <section class="card wide">
+    <h2>How the two tables fit together</h2>
+    <p class="note">
+      <code>jobs.csv</code> has one row per job posting.
+      <code>job_skills.csv</code> has one row per skill found in a posting, linked by <code>job_id</code>.
+    </p>
+  </section>
+
+  <section class="card wide">
+    <h2>Preview: first 50 postings</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>{% for column in columns %}<th>{{ column }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              {% for column in columns %}
+                {# The title links to the original ad. Only http(s) links, so scraped data can't inject e.g. javascript: #}
+                {% if column == "title" and row.url is string and row.url.startswith(("https://", "http://")) %}
+                  <td><a href="{{ row.url }}" target="_blank" rel="noopener noreferrer">{{ row.title }}</a></td>
+                {% else %}
+                  <td>{{ row[column] }}</td>
+                {% endif %}
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

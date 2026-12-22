@@ -1,0 +1,5 @@
+# Only what the hosted dashboard needs (no torch / models)
+flask>=3.1
+pandas>=2.2
+plotly>=6.0
+gunicorn>=23.0

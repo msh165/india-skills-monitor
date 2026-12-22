@@ -1,0 +1,4 @@
+conceptType,conceptUri,iscoGroup,preferredLabel,altLabels,hiddenLabels,status,modifiedDate,regulatedProfessionNote,scopeNote,definition,inScheme,description,code
+Occupation,http://data.europa.eu/esco/occupation/ds,2511,data scientist,"data science specialist",,released,,,,,,,2511.4
+Occupation,http://data.europa.eu/esco/occupation/dev,2512,software developer,"software engineer
+programmer",,released,,,,,,,2512.4

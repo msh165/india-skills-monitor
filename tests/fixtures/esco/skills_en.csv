@@ -1,0 +1,10 @@
+conceptType,conceptUri,skillType,reuseLevel,preferredLabel,altLabels,hiddenLabels,status,modifiedDate,scopeNote,definition,inScheme,description
+KnowledgeSkillCompetence,http://data.europa.eu/esco/skill/py,knowledge,cross-sector,Python (computer programming),"Python
+python programming",,released,,,,,
+KnowledgeSkillCompetence,http://data.europa.eu/esco/skill/ml,knowledge,cross-sector,machine learning,"ML
+machine learning techniques",,released,,,,,
+KnowledgeSkillCompetence,http://data.europa.eu/esco/skill/team,skill/competence,transversal,work in teams,"teamwork
+working in teams",,released,,,,,
+KnowledgeSkillCompetence,http://data.europa.eu/esco/skill/sheets,skill/competence,cross-sector,use spreadsheets software,"use spreadsheets
+use excel",,released,,,,,
+KnowledgeSkillCompetence,http://data.europa.eu/esco/skill/manage,skill/competence,sector-specific,manage data pipelines,"managing data pipelines",,released,,,,,

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart_card, stat_tile %}
+
+{% block title %}Overview{% endblock %}
+{% block heading %}What skills are Indian employers asking for?{% endblock %}
+{% block intro %}
+  Skills extracted from online job postings across Indian job portals.
+  Use the filters to narrow down by source, state, occupation group or time.
+{% endblock %}
+
+{% block content %}
+  <div class="tiles">
+    {{ stat_tile("Job postings", "{:,}".format(numbers.postings)) }}
+    {{ stat_tile("Distinct skills", numbers.skills) }}
+    {{ stat_tile("Employers", "{:,}".format(numbers.employers)) }}
+    {{ stat_tile("Skills per posting", numbers.skills_per_posting) }}
+  </div>
+
+  <div class="grid">
+    {{ chart_card("top_skills", "Most requested skills", "% of job postings that mention each skill") }}
+    {{ chart_card("per_week", "Job ads collected per week", "Depends on how many ads were scraped, so it does not show rising or falling demand") }}
+    {{ chart_card("by_state", "Job postings by state") }}
+    {{ chart_card("by_employer", "Top employers", "Number of job postings") }}
+  </div>
+{% endblock %}

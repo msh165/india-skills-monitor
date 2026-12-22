@@ -1,0 +1,14 @@
+flask>=3.1
+pandas>=2.2
+plotly>=6.0
+scrapy>=2.13
+selenium>=4.20
+pytest>=8.0
+
+# Skill extraction (JobBERT + ESCO). Install torch's CPU build first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   python -m spacy download en_core_web_sm
+torch>=2.3
+transformers>=4.40
+sentence-transformers>=3.0
+spacy>=3.7

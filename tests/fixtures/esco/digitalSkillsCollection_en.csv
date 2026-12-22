@@ -1,0 +1,3 @@
+conceptType,conceptUri,preferredLabel,status,skillType,reuseLevel,altLabels,description,broaderConceptUri,broaderConceptPT
+KnowledgeSkillCompetence,http://data.europa.eu/esco/skill/py,Python (computer programming),released,knowledge,cross-sector,,,,
+KnowledgeSkillCompetence,http://data.europa.eu/esco/skill/sheets,use spreadsheets software,released,skill/competence,cross-sector,,,,

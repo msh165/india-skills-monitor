@@ -1,0 +1,20 @@
+venv/
+__pycache__/
+.pytest_cache/
+
+# Scraper output and page cache - can get large, regenerate by running the spiders
+.scrapy_cache/
+data/raw/
+
+# ESCO download (large, has its own licence) and its caches
+data/esco/
+# Pipeline output - rebuilt by: python -m pipeline.run
+# Pipeline output: jobs.csv and job_skills.csv ARE committed, so the hosted dashboard has data
+
+data/unlinked_spans.csv
+# Training data and labels - contain text from job ads, so keep a private backup of the labels
+data/training/
+models/
+# Zips (Colab uploads, downloaded models) and loose result files
+*.zip
+/results.csv

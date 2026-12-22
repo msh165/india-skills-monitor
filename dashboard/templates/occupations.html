@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart_card, stat_tile, page_picker %}
+
+{% block title %}{{ occupation }}{% endblock %}
+{% block heading %}Occupation: {{ occupation }}{% endblock %}
+{% block intro %}The skills employers want for this occupation, split into technical, digital and transversal skills.{% endblock %}
+
+{% block page_picker %}
+  {{ page_picker("occupation", "Occupation", occupation_list, occupation) }}
+{% endblock %}
+
+{% block content %}
+  <div class="tiles">
+    {{ stat_tile("Job postings", "{:,}".format(postings)) }}
+    {% if ads_with_salary %}
+      {{ stat_tile("Median starting salary (" ~ ads_with_salary ~ " ads show one)", "₹{:.1f} LPA".format(median_salary)) }}
+    {% else %}
+      {{ stat_tile("Median starting salary", "Not disclosed") }}
+    {% endif %}
+    {% if median_experience == median_experience %}  {# false when it is NaN #}
+      {{ stat_tile("Median minimum experience", "{:.0f} years".format(median_experience)) }}
+    {% endif %}
+  </div>
+
+  <div class="grid three">
+    {% for skill_type in skill_types %}
+      {{ chart_card(skill_type, skill_type ~ " skills", "% of postings that mention each skill") }}
+    {% endfor %}
+  </div>
+  <div class="grid">
+    {{ chart_card("states", "Where these jobs are", "Number of postings by state", wide=true) }}
+  </div>
+{% endblock %}

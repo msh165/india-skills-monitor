@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chart_card, page_picker %}
+
+{% block title %}{{ state }}{% endblock %}
+{% block heading %}Region: {{ state }}{% endblock %}
+{% block intro %}
+  {{ "{:,}".format(postings) }} postings. Compare the skills employers in {{ state }} ask for with the rest of India.
+{% endblock %}
+
+{% block page_picker %}
+  {{ page_picker("region", "State", state_list, state) }}
+{% endblock %}
+
+{% block content %}
+  <div class="grid">
+    {{ chart_card("comparison", state ~ " compared with all of India",
+                  "% of postings that mention each skill - top skills in " ~ state, wide=true) }}
+    {{ chart_card("heatmap", "Skill demand across states",
+                  "% of each state's postings that mention the skill (darker = more)", wide=true) }}
+  </div>
+{% endblock %}
