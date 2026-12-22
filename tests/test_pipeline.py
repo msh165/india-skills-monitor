@@ -60,7 +60,17 @@ def test_classify_title():
     assert classify_title("Sr. Gen AI Architect") == ("Solution / AI Architect", "Professionals")
     assert classify_title("Gen AI Developer_ IRIS Software") == ("AI / Software Engineer", "Professionals")
     assert classify_title("AI Video Editor Intern")[0] == "Content Creator / Video Editor"
-    assert classify_title("Gen AI") == ("Unclassified", "Not classified")
+    assert classify_title("Gen AI") == ("AI / Software Engineer", "Professionals")
+    assert classify_title("Walk-in || Required Female Staff Nurse- Pune")[0] == "Nurse"
+    assert classify_title("Any Fresher") == ("Unclassified", "Not classified")
+    assert classify_title("Any Fresher", "data entry operator") == ("Data Entry Operator", "Clerical Support Workers")
+
+
+def test_every_search_keyword_has_an_occupation():
+    import glob, re
+    keywords = {re.search(r"search_(.+)_last30days", f).group(1).replace("-", " ")
+                for f in glob.glob("data/raw/naukri/*last30days*.csv")}
+    assert not [k for k in keywords if classify_title(k)[1] == "Not classified"]
 
 
 # --- skills ----------------------------------------------------------------

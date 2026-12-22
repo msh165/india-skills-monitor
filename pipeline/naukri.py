@@ -75,7 +75,7 @@ def clean_row(row):
 
     experience_min, experience_max = parse_experience(row.get("experience"))
     salary_min, salary_max = parse_salary(row.get("salary"))
-    occupation, occupation_group = classify_title(row["title"])
+    occupation, occupation_group = classify_title(row["title"], row.get("search_keyword"))
 
     return {
         "job_id": row["job_id"],

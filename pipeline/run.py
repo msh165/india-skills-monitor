@@ -76,7 +76,7 @@ def extract_with_models(jobs):
     print("   Matching job titles to ESCO occupations ...")
     occupations = esco.load_occupations()
     linker = EscoLinker(occupations, "occupations", OCCUPATION_LINK_THRESHOLD)
-    results = classify_titles_with_esco(list(jobs["title"]), linker, occupations)
+    results = classify_titles_with_esco(list(jobs["title"]), linker, occupations, list(jobs["search_keyword"]))
     jobs["occupation"], jobs["occupation_group"], jobs["isco_code"], jobs["occupation_method"] = zip(*results)
     return job_skills, unlinked
 

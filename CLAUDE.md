@@ -121,6 +121,7 @@ Fine-tunes the models on Google Colab; `training/README.md` has the steps and la
 ## Current state (December 2026)
 
 - `data/raw/naukri/` holds one 30-day scrape of 31 keywords (`*_last30days_2026-12-21.csv`). Five busy keywords (accountant, business development manager, customer support executive, relationship manager, sales executive) hit `MAX_PAGES`, so they have almost no ads older than 2 weeks.
+- The committed `data/jobs.csv` and `data/job_skills.csv` (used by the Render deploy) come from the model method run on Colab with the trained linker (`training/3_run_pipeline_on_colab.ipynb`), then the extended title rules applied to the jobs ESCO could not match. A full local CPU run takes about an hour.
 - Earlier scrapes are in `data/raw/naukri/old_scrapes/`, which the pipeline doesn't read. They date "3+ weeks ago" ads as 21 days old though most are months older: don't move them back.
 - `data/esco/` was built from the official ESCO API (v1.2.0, English), not the website zip, because the download was failing. It has only the columns `pipeline/esco.py` uses.
 - `data/esco/occupationSkillRelations_en.csv` also comes from the API. Only `training/prepare.py` uses it.
